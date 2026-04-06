@@ -1,0 +1,35 @@
+project_name: "iris-classification"
+
+tracking:
+  uri: "http://127.0.0.1:5000"
+  experiment_name: "iris-classification"
+
+task:
+  type: "classification"
+  framework: "sklearn"
+
+data:
+  source_type: "generated"
+  generator_name: "iris"
+  path: "data/generated/iris.csv"
+  target_column: "target"
+
+split:
+  test_size: 0.2
+  random_state: 42
+
+model:
+  name: "logistic_regression"
+  params:
+    random_state: 42
+    max_iter: 200
+
+metrics:
+  primary_metric: "accuracy"
+  primary_mode: "max"
+  secondary_metric: "f1_weighted"
+  secondary_mode: "max"
+
+registry:
+  model_name: "iris-logistic-regression-model"
+  production_alias: "production"

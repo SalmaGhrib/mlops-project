@@ -1,0 +1,36 @@
+project_name: "breast-cancer-classification"
+
+tracking:
+  uri: "http://127.0.0.1:5000"
+  experiment_name: "breast-cancer-classification"
+
+task:
+  type: "classification"
+  framework: "sklearn"
+
+data:
+  source_type: "generated"
+  generator_name: "breast_cancer"
+  path: "data/generated/breast_cancer.csv"
+  target_column: "target"
+
+split:
+  test_size: 0.2
+  random_state: 42
+
+model:
+  name: "random_forest_classifier"
+  params:
+    random_state: 42
+    n_estimators: 100
+    max_depth: 6
+
+metrics:
+  primary_metric: "accuracy"
+  primary_mode: "max"
+  secondary_metric: "f1_weighted"
+  secondary_mode: "max"
+
+registry:
+  model_name: "breast-cancer-random-forest-model"
+  production_alias: "production"
